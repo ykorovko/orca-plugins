@@ -1,0 +1,64 @@
+name: Publish reviewed Plane updates
+on:
+  schedule:
+    - cron: '47 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: Validate the current listing without publishing
+        type: boolean
+        default: false
+
+concurrency: publish-plane
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.repository == 'ykorovko/orca-plugins' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Find a maintainer merge with passing CI
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEW: ${{ inputs.preview }}
+        run: python3 .github/plane.py select >> "$GITHUB_OUTPUT"
+      - name: Fetch the approved commit
+        if: steps.release.outputs.commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ykorovko/orca-plane
+          ref: ${{ steps.release.outputs.commit }}
+          path: plane
+          persist-credentials: false
+      - name: Generate and verify the release entry
+        if: steps.release.outputs.commit
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+          COMMIT: ${{ steps.release.outputs.commit }}
+          PREVIEW: ${{ inputs.preview }}
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o orca.AppImage https://github.com/stablyai/orca/releases/download/v1.4.261/orca-linux.AppImage
+          echo "ff7de4900856af80785e5ab1fe301a3d0df09a2d02300fd04e12094e871aac47  orca.AppImage" | sha256sum -c -
+          chmod +x orca.AppImage
+          ./orca.AppImage --appimage-extract >/dev/null
+          orca="$RUNNER_TEMP/squashfs-root/resources/bin/orca-ide"
+          cd "$GITHUB_WORKSPACE/plane"
+          "$orca" plugin release-entry . --json > "$RUNNER_TEMP/release.json"
+          cd ..
+          python3 .github/plane.py generate "$RUNNER_TEMP/release.json"
+          "$orca" plugin validate orca-catalog.json --json
+      - name: Publish to the personal catalog
+        if: steps.release.outputs.commit && !inputs.preview
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- orca-catalog.json assets/plane
+          git commit -m "Publish Plane $VERSION after maintainer review"
+          git push origin HEAD:main
