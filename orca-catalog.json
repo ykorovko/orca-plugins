@@ -1,0 +1,164 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-catalog.v2.schema.json",
+  "catalogVersion": 2,
+  "name": "ykorovko's Orca plugins",
+  "owner": "ykorovko",
+  "plugins": [
+    {
+      "id": "ykorovko.plane",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/ykorovko/orca-plane.git",
+        "ref": "feature/1-remember-project"
+      },
+      "description": "Open Plane tickets in Orca and remember the Git repository you choose for each Plane project.",
+      "releases": [
+        {
+          "version": "0.2.1",
+          "commit": "f4c6ce6a5cebf87d3b6cabf9cd5d4fd8a01804c6",
+          "contentHash": "701b2597f7948a70308d129bc089019c6b09d2c81298c43e3336321882ef96ba",
+          "execution": "trusted-worker",
+          "minimumOrca": "1.4.259",
+          "name": "Plane for Orca",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "Plane"
+            },
+            {
+              "kind": "commands",
+              "name": "Plane: toggle the right sidebar"
+            },
+            {
+              "kind": "commands",
+              "name": "Plane: go to an agent that waits for you"
+            },
+            {
+              "kind": "commands",
+              "name": "Plane: open the workspace of the item shown in the panel"
+            },
+            {
+              "kind": "commands",
+              "name": "Plane: refresh my work items"
+            },
+            {
+              "kind": "events",
+              "name": "agent.status.changed"
+            },
+            {
+              "kind": "events",
+              "name": "workspace.changed"
+            },
+            {
+              "kind": "events",
+              "name": "workspace.removed"
+            },
+            {
+              "kind": "events",
+              "name": "workspace.created"
+            },
+            {
+              "kind": "hooks",
+              "name": "workspace.create.before"
+            },
+            {
+              "kind": "hooks",
+              "name": "agent.launch.before"
+            },
+            {
+              "kind": "hooks",
+              "name": "agent.prompt.before"
+            },
+            {
+              "kind": "keybindings",
+              "name": "Mod+Alt+J",
+              "detail": "plane.nextWaiting"
+            },
+            {
+              "kind": "keybindings",
+              "name": "Mod+Alt+L",
+              "detail": "plane.toggleSidebar"
+            },
+            {
+              "kind": "statusBarItems",
+              "name": "count"
+            }
+          ],
+          "capabilities": [
+            "secrets:own",
+            "storage:own",
+            "settings:own",
+            "workspace:read",
+            "workspace:write",
+            "workspace:create",
+            "agent:launch",
+            "agent:read",
+            "notifications:show"
+          ],
+          "images": {
+            "icon": {
+              "path": "assets/plane/icon.png",
+              "alt": "Plane for Orca",
+              "sha256": "151e4758f4d5f7f7379f4e6aac01c84080cfcb789771655eb7b8be53ba462333",
+              "width": 512,
+              "height": 512
+            },
+            "cover": {
+              "path": "assets/plane/cover.png",
+              "alt": "The Plane panel in Orca lists your work items; Start on WEB-12 opens a workspace with Claude Code. Unofficial, not made or endorsed by Plane.",
+              "sha256": "3d77f297ba009ce15ca0f9c547c374f308bdb6cbb0e622a1971d5d8047e409b7",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/plane/screenshots/list-dark.png",
+                "alt": "The Plane panel: WEB-12 in progress with its agent done, WEB-9 in Todo with its agent needing input",
+                "sha256": "891b66003d38615b2d86f5218d4fe2252048d1e477314ac5e98ba39c595f08de",
+                "width": 1280,
+                "height": 800
+              },
+              {
+                "path": "assets/plane/screenshots/list-light.png",
+                "alt": "The Plane panel: WEB-12 in progress with its agent done, WEB-9 in Todo with its agent needing input",
+                "sha256": "63d64c0552a4426141636cf2cd8ca0a994878d68bdfbf19295ef864277f59b9f",
+                "width": 1280,
+                "height": 800
+              },
+              {
+                "path": "assets/plane/screenshots/detail-dark.png",
+                "alt": "The detail of WEB-12: priority high, state In Progress, assignee, labels bug and auth, Start work and Plane buttons, then the description",
+                "sha256": "6727fca3d9e582a9821df8df53861e05595b5a77bbafa274629687f2b34c3fec",
+                "width": 1280,
+                "height": 800
+              },
+              {
+                "path": "assets/plane/screenshots/detail-light.png",
+                "alt": "The detail of WEB-12: priority high, state In Progress, assignee, labels bug and auth, Start work and Plane buttons, then the description",
+                "sha256": "088440f869c220a75186a940e313fb1ee7b8ab0dd81d704c588eebf3bb0e9cae",
+                "width": 1280,
+                "height": 800
+              },
+              {
+                "path": "assets/plane/screenshots/confirm-dark.png",
+                "alt": "Start WEB-12: pick the Orca project and the agent, see the workspace and branch names and a readiness hint, edit the prompt, then Confirm",
+                "sha256": "bcfc0649cd84be96acb4a0c18efddc5ba887ab433aac1c20992245f0301b138a",
+                "width": 1280,
+                "height": 800
+              },
+              {
+                "path": "assets/plane/screenshots/confirm-light.png",
+                "alt": "Start WEB-12: pick the Orca project and the agent, see the workspace and branch names and a readiness hint, edit the prompt, then Confirm",
+                "sha256": "a58d26c98e5d510c04eb6b3c930ef624e6e7d382627094bd9324b72113915175",
+                "width": 1280,
+                "height": 800
+              }
+            ]
+          },
+          "license": "MIT",
+          "repository": "https://github.com/ykorovko/orca-plane"
+        }
+      ]
+    }
+  ]
+}
